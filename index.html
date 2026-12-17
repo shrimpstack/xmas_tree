@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>聖誕樹啦</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" href="./main.css"/>
+    <script src="./main.js"></script>
+    <script src="./Slug2.js"></script>
+    <script src="./api.js"></script>
+    <script src="./樣式裝飾.js"></script>
+    <script src="./繪製裝飾.js"></script>
+  </head>
+  <body>
+    <div id="讀取中">
+      讀取中...
+    </div>
+    <main id="main">
+      <div id="A廣場_holder"><div id="A廣場"></div></div>
+      <div id="A我的禮物">
+        <button id="我的禮物開關" onclick="A我的禮物.classList.toggle('open')">🎁</button>
+        <button id="製作新禮物入口" onclick="開始做新禮物()">新禮物</button>
+        <div id="我的禮物列表"></div>
+      </div>
+      <div id="P背景"></div>
+      <div id="P新禮物_入口" class="page">
+        <h3>這個禮物要放哪</h3>
+          <select id="新禮物要送給誰"></select>
+          <hr/>
+        <h3>裝飾品</h3>
+          <p>禮物的圖案，可以掛在樹上或放在樹下</p>
+          <div id="新禮物裝飾品按鈕區">
+            <canvas id="新禮物預覽" class="預覽格"></canvas>
+            <button id="做樣式裝飾入口" onclick="開始做樣式裝飾()">挑禮物</button>
+            <button id="做繪製裝飾入口" onclick="開始做繪製裝飾()">自己畫</button>
+          </div>
+          <hr/>
+        <h3>禮物標題</h3>
+          <p>顯示在禮物圖案下方的標題文字，大家都看得到</p>
+          <input id="禮物標題輸入" type="text" />
+          <hr/>
+        <h3>禮物內文</h3>
+          <p>
+            要給這顆樹的主人的禮物內文，只有你和這顆樹的主人看得到<br/>
+            25號晚上不知道幾點時，阿蝦會去當聖誕老人幫你手動送出<br/>
+            樹的主人不會知道這是誰送的
+          </p>
+          <textarea id="禮物內文輸入"></textarea>
+          <hr/>
+        <div class="按鈕列">
+          <button id="取消新禮物" onclick="取消做新禮物()">取消</button>
+          <button id="完成新禮物" onclick="確定完成新禮物()">完成</button>
+        </div>
+      </div>
+      <div id="P新禮物_選樣式" class="page">
+        <canvas id="樣式裝飾預覽" class="預覽格"></canvas>
+        <div id="樣式設定區">
+          <div class="底圖">底圖</div>
+          <input id="選樣式_底圖顏色" class="底圖" type="color" />
+          <select id="選樣式_底圖選項" class="底圖"></select>
+        </div>
+        <div class="按鈕列">
+          <button id="選樣式取消按紐" onclick="選樣式取消()">取消</button>
+          <button id="選樣式完成按紐" onclick="選樣式完成()">完成</button>
+        </div>
+      </div>
+      <div id="P新禮物_繪製" class="page">
+        <div id="繪製_工具列" mode="繪製">
+          <button id="繪製T_上一步">復原</button>
+          <button id="繪製T_下一步">重做</button>
+          <button id="繪製T_筆">繪製</button>
+          <input id="繪製T_筆顏色" type="color"/>
+          <button id="繪製T_橡皮擦">橡皮</button>
+          <button id="繪製T_粗細標題">粗細</button>
+          <button id="繪製T_粗細" value="0">細</button>
+          <button id="繪製T_清空">清空</button>
+        </div>
+        <div id="繪製_畫布區">
+          <canvas id="繪製_圖層0" width="48" height="48"></canvas>
+          <canvas id="繪製_圖層1" width="48" height="48"></canvas>
+          <canvas id="繪製_圖層2" width="48" height="48"></canvas>
+          <div id="繪製_觸控區"></div>
+        </div>
+        <div id="繪製_圖層區">
+          <div>圖層</div>
+          <button id="繪製L_圖層0">上層</button>
+          <button id="繪製L_圖層1">中層</button>
+          <button id="繪製L_圖層2">下層</button>
+        </div>
+        <div id="繪製_說明">
+          滑鼠右鍵可以吸色<br/>快捷鍵：Q復原、W重做、A筆、S橡皮擦、D調粗細
+        </div>
+        <div id="繪製_操作區">
+          <button id="繪製_上傳圖片" onclick="上傳圖檔到目前圖層()">上傳到目前圖層</button>
+          <button id="繪製_下載圖片" onclick="下載目前圖層()">下載目前圖層</button>
+          <input id="繪製_上傳圖片_input" type="file" accept="image/png" hidden/>
+        </div>
+        <hr/>
+        <div class="按鈕列">
+          <button id="繪製取消按紐" onclick="繪製取消()">取消</button>
+          <button id="繪製完成按紐" onclick="繪製完成()">完成</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,539 @@
+/* ================================ */
+/*  全區塊                          */
+/* ================================ */
+* {
+  image-rendering: pixelated !important;
+}
+body {
+  background: linear-gradient(-135deg, #1e3d3a, #5f8b7a);
+  margin: 0;
+  font-family: system-ui;
+  font-size: 20px;
+  color: #093925;
+}
+#main {
+  display: grid;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  grid-template-columns: 0px 1fr;
+  grid-template-areas: "側邊欄 主要";
+}
+body:has(#main.資料送出中) {
+  cursor: wait;
+}
+#main.資料送出中 {
+  pointer-events: none;
+}
+#讀取中 {
+  color: #bbffd0;
+  font-size: 32px;
+  font-weight: bold;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#讀取中 + #main {
+  display: none;
+}
+
+/* ================================ */
+/*  廣場                            */
+/* ================================ */
+/* -------- 主要 -------- */
+#A廣場_holder {
+  grid-area: 主要;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+#A廣場 {
+  position: relative;
+  z-index: 0;
+  user-select: none;
+  background: url(./廣場.png) no-repeat center / 100%;
+  width: calc(1393px * var(--縮放倍數));
+  height: calc(460px * var(--縮放倍數));
+  overflow: hidden;
+  --文字陰影: 0 0 4px #18493d, 0 0 2px #18493d;
+}
+/* -------- 樹 -------- */
+#A廣場 .樹 {
+  position: absolute;
+  display: grid;
+  width: max-content;
+  height: max-content;
+  justify-items: center;
+}
+#A廣場 .樹 img,
+#A廣場 .樹 > .標題 {
+  pointer-events: none;
+}
+#A廣場 .樹 > .標題 {
+  margin-top: calc(-16px * var(--縮放倍數));
+  font-size: 28px;
+  font-weight: bold;
+  color: #bbffd0;
+  text-shadow: var(--文字陰影);
+}
+#A廣場 .樹[樹ID="壁爐"] > .標題 {
+  display: none;
+}
+#A廣場 .禮物區 {
+  position: absolute;
+  top: calc(-48px * var(--縮放倍數));
+  left: calc(-48px * var(--縮放倍數));
+  width: calc(100% + 96px * var(--縮放倍數));
+  height: calc(100% + 96px * var(--縮放倍數));
+}
+#A廣場 .禮物區:has([squirming]) {
+  outline: 4px dotted #bbffd0;
+}
+/* -------- 禮物 -------- */
+#A廣場 .禮物 {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  width: calc(48px * var(--縮放倍數));
+}
+#A廣場 .禮物 canvas {
+  width: calc(48px * var(--縮放倍數));
+  height: calc(48px * var(--縮放倍數));
+}
+#A廣場 .禮物 * {
+  pointer-events: none;
+}
+#A廣場 .禮物 .標題 {
+  width: max-content;
+  position: absolute;
+  top: 100%;
+  font-size: 20px;
+  font-weight: bold;
+  color: #cef2d9;
+  text-shadow: var(--文字陰影);
+}
+#A廣場 .禮物.可編輯 {
+  cursor: grab;
+}
+#A廣場:has([squirming]) {
+  cursor: grabbing;
+}
+
+/* ================================ */
+/*  我的禮物                        */
+/* ================================ */
+#A我的禮物 {
+  grid-area: 側邊欄;
+  justify-self: start;
+  --w: min(320px, calc(100vw - 56px));
+  width: var(--w);
+  height: calc(100vh - 48px);
+  transition: margin .6s;
+  margin: 24px 0;
+  margin-left: calc(var(--w) * -1);
+  position: relative;
+
+  border-radius: 0 12px 12px 0;
+  background: #bbffd0;
+  box-sizing: border-box;
+  padding: 16px;
+  filter: drop-shadow(2px 4px 6px #2f4435aa);
+
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "新增禮物按紐" "禮物列表";
+  gap: 12px;
+}
+#A我的禮物.open {
+  margin-left: 0px;
+}
+#我的禮物開關 {
+  all: unset;
+  background: inherit;
+  width: 32px;
+  height: 100px;
+  position: absolute;
+  left: 100%;
+  top: 24px;
+  border-radius: 0 12px 12px 0;
+  cursor: pointer;
+  font-size: 18px;
+  text-align: center;
+  padding-right: 2px;
+}
+#製作新禮物入口 {
+  all: unset;
+  grid-area: 新增禮物按紐;
+  height: 36px;
+  background: #408f71;
+  color: #fff;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+}
+#我的禮物列表 {
+  overflow: hidden auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#我的禮物列表 .禮物 {
+  background: #fff;
+  border-radius: 12px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+/* ================================ */
+/*  頁面通用                        */
+/* ================================ */
+#P背景 {
+  position: fixed;
+  z-index: 1000;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(-135deg, #1e3d3a, #5f8b7a);
+}
+#main:not(:has(.page.open)) #P背景 {
+  display: none;
+}
+.page {
+  grid-area: 1 / 2;
+  justify-self: center;
+  align-self: center;
+  z-index: 1000;
+  margin: 12px;
+  box-sizing: border-box;
+  width: calc(100% - 24px);
+  max-width: 600px;
+  height: max-content;
+  max-height: calc(100vh - 24px);
+  overflow: hidden auto;
+  box-shadow: 2px 4px 6px #2f4435aa;
+
+  padding: 12px 24px;
+  border-radius: 12px;
+  background: #bbffd0;
+}
+.page:not(.open) {
+  display: none;
+}
+.預覽格 {
+  width: 96px;
+  height: 96px;
+  outline: 1px solid currentColor;
+  margin: 12px 0;
+}
+.按鈕列 {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+}
+
+/* ================================ */
+/*  通用元素 - 文字類               */
+/* ================================ */
+h3 {
+  all: unset;
+  display: block;
+  margin: 16px 0 8px;
+  font-weight: bold;
+  font-size: 1.2em;
+  padding: 0 32px;
+}
+.page h3:first-child {
+  margin-top: 8px;
+}
+p {
+  all: unset;
+  display: block;
+}
+hr {
+  all: unset;
+  display: block;
+  border-top: 2px solid currentColor;
+  margin: 24px -12px;
+  opacity: .3;
+}
+
+/* ================================ */
+/*  通用元素 - 輸入                 */
+/* ================================ */
+input[type="text"] {
+  all: unset;
+  background: #fff;
+  border-radius: 12px;
+  font-size: 16px;
+  height: 36px;
+  padding: 0 16px;
+  display: block;
+  box-sizing: border-box;
+}
+textarea {
+  all: unset;
+  background: #fff;
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 26px;
+  padding: 8px 16px;
+  display: block;
+  height: calc(16px + 26px * 3);
+  box-sizing: border-box;
+}
+
+/* ================================ */
+/*  通用元素 - 下拉                 */
+/* ================================ */
+select {
+  all: unset;
+  background: #fff;
+  border-radius: 12px;
+  font-size: 20px;
+  height: 36px;
+  line-height: 36px;
+  padding: 0 calc(16px + 1em) 0 16px;
+  display: block;
+  box-sizing: border-box;
+
+  background-image: conic-gradient(from -45deg, currentColor 90deg, #0000 90deg);
+  background-size: .7em .8em;
+  background-repeat: no-repeat;
+  background-position: right .5em top calc(50% + .2em);
+}
+
+/* ================================ */
+/*  P新禮物_入口                    */
+/* ================================ */
+#P新禮物_入口 select {
+  width: 300px;
+  max-width: 100%;
+}
+#P新禮物_入口 button {
+  all: unset;
+  grid-area: 新增禮物按紐;
+  height: 36px;
+  background: #408f71;
+  color: #fff;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 24px;
+}
+#P新禮物_入口 input {
+  width: 300px;
+  max-width: 100%;
+  margin: 12px 0;
+}
+#P新禮物_入口 textarea {
+  width: 100%;
+  margin: 12px 0;
+}
+#新禮物裝飾品按鈕區 {
+  display: grid;
+  grid-template-areas:
+    "預覽 挑禮物"
+    "預覽 自己畫";
+  justify-content: start;
+  align-items: center;
+  gap: 12px 24px;
+}
+#新禮物裝飾品按鈕區 #新禮物預覽 { grid-area: 預覽; }
+#新禮物裝飾品按鈕區 #做樣式裝飾入口 { grid-area: 挑禮物; align-self: end; }
+#新禮物裝飾品按鈕區 #做繪製裝飾入口 { grid-area: 自己畫; align-self: start; }
+#P新禮物_入口 #取消新禮物,
+#P新禮物_入口 #完成新禮物 {
+  display: block;
+  margin: 0 0 12px;
+}
+
+/* ================================ */
+/*  P新禮物_選樣式                  */
+/* ================================ */
+#樣式裝飾預覽 {
+  display: block;
+  margin: 12px auto 24px;
+}
+#樣式設定區 {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 12px 4px;
+}
+#選樣式取消按紐, #選樣式完成按紐 {
+  all: unset;
+  height: 36px;
+  background: #408f71;
+  color: #fff;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 24px;
+  display: block;
+  margin: 24px 0 12px;
+}
+
+/* ================================ */
+/*  P新禮物_繪製                    */
+/* ================================ */
+/* -------- 基本 -------- */
+#P新禮物_繪製.open {
+  display: grid;
+  grid-template-columns: 484px 48px;
+  grid-template-areas:
+    "工具列 工具列"
+    "畫布區 圖層區"
+    "操作區 操作區";
+  gap: 12px;
+  justify-content: center;
+}
+#P新禮物_繪製 > * {
+  grid-column: 2 span;
+}
+
+/* -------- 工具 -------- */
+#繪製_工具列 {
+  display: flex;
+}
+#繪製_工具列 button {
+  all: unset;
+  width: 48px;
+  height: 48px;
+  background: #408f71;
+  color: #fff;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  margin-right: 12px;
+}
+#繪製_工具列 button:disabled {
+  background: #798a7c;
+  color: #c7ccc8;
+  cursor: default;
+}
+#繪製_工具列[mode="繪製"] #繪製T_筆,
+#繪製_工具列[mode="擦除"] #繪製T_橡皮擦 {
+  background: #5ebb98;
+}
+#繪製_工具列 #繪製T_筆 {
+  margin: 0;
+  border-radius: 4px 0 0 4px;
+}
+#繪製_工具列 #繪製T_筆顏色 {
+  all: unset;
+  width: 48px;
+  height: 48px;
+  background: #eee;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+  margin-right: 12px;
+  box-sizing: border-box;
+  padding: 4px 6px;
+  border: 2px solid #408f71;
+  border-left-width: 0;
+}
+#繪製_工具列 #繪製T_粗細標題 {
+  margin: 0;
+  border-radius: 4px 0 0 4px;
+  cursor: default;
+}
+#繪製_工具列 #繪製T_粗細 {
+  background: #eee;
+  color: #408f71;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+  margin-right: 12px;
+  box-sizing: border-box;
+  padding: 4px 6px;
+  border: 2px solid #408f71;
+  border-left-width: 0;
+}
+
+/* -------- 畫布 -------- */
+#P新禮物_繪製 #繪製_畫布區 {
+  grid-area: 畫布區;
+  width: 480px;
+  height: 480px;
+  display: grid;
+  grid-template-areas: "center";
+  margin: 0 auto;
+  border: 2px solid #507c6a80;
+}
+#繪製_畫布區 * {
+  width: 100%;
+  height: 100%;
+  grid-area: center;
+}
+#繪製_畫布區 canvas {
+  pointer-events: none;
+}
+#繪製_觸控區 { z-index: 40; }
+#繪製_圖層0 { z-index: 30; }
+#繪製_圖層1 { z-index: 20; }
+#繪製_圖層2 { z-index: 10; }
+
+/* -------- 圖層 -------- */
+#P新禮物_繪製 #繪製_圖層區 {
+  grid-area: 圖層區;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+#繪製_圖層區 button {
+  all: unset;
+  width: 48px;
+  height: 48px;
+  background: #408f71;
+  color: #fff;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+#繪製_圖層區 button.active {
+  background: #5ebb98;
+}
+
+/* -------- 操作 -------- */
+#繪製_操作區 {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#繪製_操作區 button {
+  all: unset;
+  height: 36px;
+  padding: 0 12px;
+  background: #408f71;
+  color: #fff;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+#P新禮物_繪製 hr {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+#繪製取消按紐, #繪製完成按紐 {
+  all: unset;
+  height: 36px;
+  padding: 0 12px;
+  background: #408f71;
+  color: #fff;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
