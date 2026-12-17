@@ -54,7 +54,7 @@ body:has(#main.資料送出中) {
   z-index: 0;
   user-select: none;
   background: url(./廣場.png) no-repeat center / 100%;
-  width: calc(1393px * var(--縮放倍數));
+  width: calc(2889px * var(--縮放倍數));
   height: calc(460px * var(--縮放倍數));
   overflow: hidden;
   --文字陰影: 0 0 4px #18493d, 0 0 2px #18493d;
