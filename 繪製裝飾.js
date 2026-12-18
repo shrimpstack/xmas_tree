@@ -209,6 +209,27 @@ async function 從base64還原(目標畫布, base64_0, base64_1, base64_2) {
 /* ================================ */
 /*  上傳下載                        */
 /* ================================ */
+function 用網址上傳到繪製區() {
+  if(!confirm("網址上傳將會取代所有圖層內容，確定要上傳嗎？")) return;
+  let 網址 = prompt("在這裡貼上圖片網址");
+  main.classList.add("資料送出中");
+  let img = new Image();
+  img.addEventListener("load", () => {
+    繪製_圖層0.width = 48;
+    繪製_圖層1.width = 48;
+    繪製_圖層2.width = 48;
+    let ctx = 繪製_圖層0.getContext("2d");
+    let x = Math.round((48 - img.width) / 2);
+    let y = Math.round((48 - img.height) / 2);
+    ctx.drawImage(img, x, y);
+    main.classList.remove("資料送出中");
+  });
+  img.addEventListener("error", () => {
+    alert("圖片上傳失敗");
+    main.classList.remove("資料送出中");
+  });
+  img.src = 網址;
+}
 function 上傳圖檔到目前圖層() {
   if(!confirm("上傳圖檔將會取代目前選擇的圖層內容，確定要上傳嗎？")) return;
   繪製_上傳圖片_input.click();

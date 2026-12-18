@@ -19,8 +19,8 @@ function 讀樣式到編輯區(繪製資訊) {
   let 底圖 = 繪製資訊.底圖;
   if(!底圖) return;
   選樣式_底圖選項.value = 底圖.名稱;
-  選樣式_底圖顏色.value = 底圖.顏色;
   生成樣式選項_子選項();
+  選樣式_底圖顏色.value = 底圖.顏色;
   Object.entries(繪製資訊).forEach(([項目名, 項目內容]) => {
     if(項目名 == "底圖") return;
     let 項目名div = 樣式設定區.querySelector(`[name="${項目名}"]`);
