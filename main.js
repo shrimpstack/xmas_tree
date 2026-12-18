@@ -265,8 +265,8 @@ function 完成新禮物的檢查() {
 
   let 樹el = document.querySelector(`.樹[樹ID="${新禮物.樹ID}"] img`);
   if(!編輯中的禮物 && 樹el) {
-    let 樹w = 樹el.width / 縮放倍數;
-    let 樹h = 樹el.height / 縮放倍數;
+    let 樹w = 樹el.width / 縮放倍數 + 96;
+    let 樹h = 樹el.height / 縮放倍數 + 48;
     新禮物.x = 樹w / 2 - 24;
     新禮物.y = 樹h - 48;
   }
