@@ -23,7 +23,7 @@ body:has(#main.資料送出中) {
   cursor: wait;
 }
 #main.資料送出中 {
-  pointer-events: none;
+  pointer-events: none !important;
 }
 #讀取中 {
   color: #bbffd0;
