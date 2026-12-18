@@ -66,9 +66,6 @@ body:has(#main.資料送出中) {
   width: max-content;
   height: max-content;
   justify-items: center;
-}
-#A廣場 .樹 img,
-#A廣場 .樹 > .標題 {
   pointer-events: none;
 }
 #A廣場 .樹 > .標題 {
@@ -102,9 +99,6 @@ body:has(#main.資料送出中) {
   width: calc(48px * var(--縮放倍數));
   height: calc(48px * var(--縮放倍數));
 }
-#A廣場 .禮物 * {
-  pointer-events: none;
-}
 #A廣場 .禮物 .標題 {
   width: max-content;
   position: absolute;
@@ -116,6 +110,7 @@ body:has(#main.資料送出中) {
 }
 #A廣場 .禮物.可編輯 {
   cursor: grab;
+  pointer-events: auto;
 }
 #A廣場:has([squirming]) {
   cursor: grabbing;
