@@ -129,6 +129,9 @@ function 在廣場顯示一個禮物(禮物) {
   else if(禮物.裝飾類型 == "繪製") {
     從base64還原(禮物圖, 禮物.base64_0, 禮物.base64_1, 禮物.base64_2);
   }
+  else if(禮物.裝飾類型 == "網址") {
+    用網址繪製裝飾(禮物圖, 禮物.圖片網址);
+  }
 
   // 禮物的標題
   let 標題el = document.createElement("div");
@@ -223,11 +226,50 @@ function 開始編輯禮物(禮物) {
   else if(禮物.裝飾類型 == "繪製") {
     從base64還原(新禮物預覽, 禮物.base64_0, 禮物.base64_1, 禮物.base64_2);
   }
+  else if(禮物.裝飾類型 == "網址") {
+    用網址繪製裝飾(新禮物預覽, 禮物.圖片網址);
+  }
 
   讀樣式到編輯區(樣式json);
   讀base64到繪製區(禮物.base64_0, 禮物.base64_1, 禮物.base64_2);
+  新禮物預覽.圖片網址 = 禮物.圖片網址;
 
   P新禮物_入口.classList.add("open");
+}
+async function 用網址上傳裝飾_按鈕觸發() {
+  let 網址 = prompt("在這裡貼上圖片網址，僅限噗浪表符");
+  if(!網址) return;
+  main.classList.add("資料送出中");
+  try {
+    await 用網址繪製裝飾(新禮物預覽, 網址);
+    新禮物預覽.type = "網址";
+    新禮物預覽.圖片網址 = 網址;
+  }
+  catch (err) {
+    alert(err.message);
+  }
+  main.classList.remove("資料送出中");
+}
+function 用網址繪製裝飾(畫布, 網址) {
+  if(!/^https\:\/\/emos.plurk.com\/.*/.test(網址)) {
+    throw new Error("錯誤，這個網址不是噗浪表符");
+  }
+  return new Promise((resolve, reject) => {
+    let img = new Image();
+    img.addEventListener("load", () => {
+      畫布.width = 48;
+      畫布.height = 48;
+      let ctx = 畫布.getContext("2d");
+      let x = Math.round((48 - img.width) / 2);
+      let y = Math.round((48 - img.height) / 2);
+      ctx.drawImage(img, x, y);
+      resolve(img);
+    });
+    img.addEventListener("error", (err) => {
+      reject(err);
+    });
+    img.src = 網址;
+  });
 }
 
 /* ================================ */
@@ -258,6 +300,7 @@ function 完成新禮物的檢查() {
     新禮物.base64_0 = 編輯中的禮物.base64_0;
     新禮物.base64_1 = 編輯中的禮物.base64_1;
     新禮物.base64_2 = 編輯中的禮物.base64_2;
+    新禮物.圖片網址 = 編輯中的禮物.圖片網址;
   }
 
   if(!新禮物要送給誰.value) err.push("要選禮物要放哪");
@@ -291,6 +334,9 @@ function 完成新禮物的檢查() {
     if(新禮物.base64_0 == "" && 新禮物.base64_1 == "" && 新禮物.base64_2 == "") {
       err.push("自己繪製的裝飾品不能是空白的");
     }
+  }
+  else if(新禮物.裝飾類型 == "網址") {
+    新禮物.圖片網址 = 新禮物預覽.圖片網址;
   }
   else err.push("裝飾品不能是空的");
 

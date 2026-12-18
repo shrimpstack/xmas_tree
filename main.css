@@ -22,6 +22,15 @@ body {
 body:has(#main.資料送出中) {
   cursor: wait;
 }
+body:has(#main.資料送出中):after {
+  content: "";
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9000;
+  width: 100%;
+  height: 100vh;
+}
 #main.資料送出中 {
   pointer-events: none !important;
 }
@@ -331,14 +340,16 @@ select {
   display: grid;
   grid-template-areas:
     "預覽 挑禮物"
-    "預覽 自己畫";
+    "預覽 自己畫"
+    "預覽 網址上傳";
   justify-content: start;
   align-items: center;
   gap: 12px 24px;
 }
 #新禮物裝飾品按鈕區 #新禮物預覽 { grid-area: 預覽; }
 #新禮物裝飾品按鈕區 #做樣式裝飾入口 { grid-area: 挑禮物; align-self: end; }
-#新禮物裝飾品按鈕區 #做繪製裝飾入口 { grid-area: 自己畫; align-self: start; }
+#新禮物裝飾品按鈕區 #做繪製裝飾入口 { grid-area: 自己畫; align-self: center; }
+#新禮物裝飾品按鈕區 #用網址裝飾 { grid-area: 網址上傳; align-self: start; }
 #P新禮物_入口 #取消新禮物,
 #P新禮物_入口 #完成新禮物 {
   display: block;
